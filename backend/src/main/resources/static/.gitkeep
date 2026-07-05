@@ -1,0 +1,2 @@
+# Angular production build output is copied here for monolithic deployment.
+# Run: cd frontend && npm run build

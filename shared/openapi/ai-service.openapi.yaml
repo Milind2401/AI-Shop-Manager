@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: AI Shop Manager — Orchestration Service
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+  /v1/prompt/interpret:
+    post:
+      summary: Interpret a natural language shop prompt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PromptInterpretRequest"
+      responses:
+        "200":
+          description: Parsed intent and entities
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PromptInterpretation"
+components:
+  schemas:
+    PromptInterpretRequest:
+      type: object
+      required: [prompt]
+      properties:
+        prompt:
+          type: string
+        shopId:
+          type: string
+        locale:
+          type: string
+    PromptInterpretation:
+      type: object
+      required: [intent, confidence, entities]
+      properties:
+        intent:
+          type: string
+        confidence:
+          type: number
+        entities:
+          type: object
+          additionalProperties: true
+        missingFields:
+          type: array
+          items:
+            type: string
+        clarificationQuestion:
+          type: string
+          nullable: true
+        requiresConfirmation:
+          type: boolean
